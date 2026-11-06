@@ -2,20 +2,40 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <time.h>
+#include <stdbool.h>
+#include <setjmp.h>
 
 #pragma clang diagnostic push
 #pragma ide diagnostic ignored "ArrayIndexOutOfBounds"
+
+#define TH_NUM 8
 #define MAX_TIMER_SLOTS 64
-#define TH_SZ 10
-#define MAX_NUM 10000
 #define MAX_QUEUE_SIZE 200000
+
+static _Thread_local jmp_buf __global_env;
+static _Thread_local const char *__exception_msg = NULL;
+
+#define THROW(msg) do { __exception_msg = (msg); longjmp(__global_env, 1); } while(0)
 
 int ar[] = {100, 200, 10, 20, 30, 40, 2, 1, 3, 4};
 
 typedef struct {
-    int low;
-    int high;
-} Range;
+    int start;
+    int len;
+} Task;
+
+typedef struct Queue {
+    Task tasks[MAX_QUEUE_SIZE];
+    int front;
+    int rear;
+    bool (*enqueue)(Task t);
+    Task (*dequeue)();
+    bool (*isFull)();
+    bool (*isEmpty)();
+} Queue;
+
+static Queue queue_instance;
+static Queue *queue = &queue_instance;
 
 double toggle_time(int slot_idx, const char *label) {
     static __thread struct timespec start_times[MAX_TIMER_SLOTS];
@@ -44,109 +64,119 @@ double toggle_time(int slot_idx, const char *label) {
     return elapsed_time;
 }
 
-int getPivot(int a[], int low, int high) {
-    int mid = low + (high - low) / 2;
-    int t;
-    if (a[low] > a[mid]) {
-        t = a[low]; a[low] = a[mid]; a[mid] = t;
-    }
-    if (a[low] > a[high]) {
-        t = a[low]; a[low] = a[high]; a[high] = t;
-    }
-    if (a[mid] > a[high]) {
-        t = a[mid]; a[mid] = a[high]; a[high] = t;
-    }
-
-    t = a[mid];
-    a[mid] = a[high];
-    a[high] = t;
-
-    return a[high];
+bool isEmpty() {
+    return queue->front == queue->rear;
 }
 
-void queue_quick_sort(int a[], int total_size) {
-    Range queue[MAX_QUEUE_SIZE];
-    int head = 0;
-    int tail = 0;
+bool isFull() {
+    return (queue->rear + 1) % MAX_QUEUE_SIZE == queue->front;
+}
 
-    int active_tasks = 0;
+bool enqueue(Task t) {
+    if (queue->isFull()) {
+        printf("[enqueue]: Queue is full.\n");
+        return false;
+    }
+    queue->tasks[queue->rear] = t;
+    queue->rear = (queue->rear + 1) % MAX_QUEUE_SIZE;
+    return true;
+}
 
-    queue[tail].low = 0;
-    queue[tail].high = total_size - 1;
-    tail = (tail + 1) % MAX_QUEUE_SIZE;
-    active_tasks++;
+Task dequeue() {
+    if (queue->isEmpty()) {
+        THROW("[dequeue]: Queue is empty.");
+    }
+    Task t = queue->tasks[queue->front];
+    queue->front = (queue->front + 1) % MAX_QUEUE_SIZE;
+    return t;
+}
 
-    #pragma omp parallel num_threads(TH_SZ) default(none) shared(a, queue, head, tail, active_tasks)
+void init(Queue *q) {
+    q->front = 0;
+    q->rear = 0;
+    q->enqueue = enqueue;
+    q->dequeue = dequeue;
+    q->isFull = isFull;
+    q->isEmpty = isEmpty;
+}
+
+void swap(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int getPivot(int len) {
+    return len / 2;
+}
+
+void sort(int a[]) {
+    if (queue->isEmpty()) return;
+
+    Task task;
+    #pragma omp critical (queue_lock)
     {
-        while (active_tasks > 0) {
-            Range task;
-            int has_task = 0;
+        task = queue->dequeue();
+    }
 
-            #pragma omp critical(queue_lock)
-            {
-                if (head != tail) { // Queue 內還有任務
-                    task = queue[head];
-                    head = (head + 1) % MAX_QUEUE_SIZE;
-                    has_task = 1;
-                }
-            }
+    int pivot = task.start + getPivot(task.len);
+    int pivot_val = a[pivot];
+    int i = task.start;
+    int j = task.start + task.len - 1;
 
-            if (has_task) {
-                int low = task.low;
-                int high = task.high;
+    while (i < j) {
+        while (a[i] < a[pivot]) {
+            i++;
+        }
+        while (a[j] > a[pivot]) {
+            j--;
+        }
+        if (i < j) {
+            swap(&a[i], &a[j]);
+            i++;
+            j--;
+        }
+    }
 
-                if (low < high) {
-                    int pivot = getPivot(a, low, high);
+    for (int t_idx = task.start; t_idx < task.start + task.len; t_idx++) {
+        if (a[t_idx] == pivot_val) {
+            pivot = t_idx;
+            break;
+        }
+    }
 
-                    int i = low;
-                    int j = high - 1;
+    Task left_task;
+    left_task.start = task.start;
+    left_task.len = pivot - task.start;
 
-                    while (i <= j) {
-                        while (i <= j && a[i] < pivot) i++;
-                        while (i <= j && a[j] > pivot) j--;
-                        if (i <= j) {
-                            int t = a[i]; a[i] = a[j]; a[j] = t;
-                            i++; j--;
-                        }
-                    }
+    Task right_task;
+    right_task.start = pivot + 1;
+    right_task.len = (task.start + task.len) - (pivot + 1);
 
-                    int t = a[i]; a[i] = a[high]; a[high] = t;
+    #pragma omp critical (queue_lock)
+    {
+        if (left_task.len > 1) {
+            queue->enqueue(left_task);
+        }
 
-                    #pragma omp critical(queue_lock)
-                    {
-                        if (low < i - 1) {
-                            printf("[OMP-QUEUE]: Thread ID {%d} pushed left range [%d, %d]\n", omp_get_thread_num(), low, i - 1);
-                            queue[tail].low = low;
-                            queue[tail].high = i - 1;
-                            tail = (tail + 1) % MAX_QUEUE_SIZE;
-                            active_tasks++;
-                        }
-                        if (i + 1 < high) {
-                            printf("[OMP-QUEUE]: Thread ID {%d} pushed right range [%d, %d]\n", omp_get_thread_num(), i + 1, high);
-                            queue[tail].low = i + 1;
-                            queue[tail].high = high;
-                            tail = (tail + 1) % MAX_QUEUE_SIZE;
-                            active_tasks++;
-                        }
-                    }
-                }
-
-                #pragma omp atomic
-                active_tasks--;
-            }
-            else {
-                #pragma omp flush(active_tasks)
-            }
+        if (right_task.len > 1) {
+            queue->enqueue(right_task);
         }
     }
 
 }
 
 void execute() {
-
     int n = sizeof(ar) / sizeof(ar[0]);
 
-    queue_quick_sort(ar, n);
+    Task task;
+    task.start = 0;
+    task.len = n;
+    queue->enqueue(task);
+
+    while (!queue->isEmpty()) {
+        sort(ar);
+    }
 
     for (int i = 0; i < n; i++) {
         printf(" %d ", ar[i]);
@@ -156,8 +186,16 @@ void execute() {
 
 int main() {
     toggle_time(0, "Time of execute()");
-    execute();
+    init(queue);
+    #pragma omp parallel default(none) num_threads(8)
+    {
+        #pragma omp single
+        {
+            execute();
+        }
+    }
     toggle_time(0, "Time of execute()");
     return 0;
 }
+
 #pragma clang diagnostic pop

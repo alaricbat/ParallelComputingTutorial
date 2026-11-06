@@ -9,7 +9,7 @@
 #define TH_SZ 10
 #define MAX_NUM 10000
 
-int ar[] = {100, 200, 10, 20, 30, 40, 2, 1, 3, 4};
+int ar[] = {100, 200, 10, 20, 300, 40, 2, 1, 3, 4};
 
 double toggle_time(int slot_idx, const char *label) {
     static __thread struct timespec start_times[MAX_TIMER_SLOTS];
@@ -38,69 +38,63 @@ double toggle_time(int slot_idx, const char *label) {
     return elapsed_time;
 }
 
-int getPivot(int a[], int low, int high) {
-
-    int mid = low + (high - low) / 2;
-    int t;
-    if (a[low] > a[mid]) {
-        t = a[low];
-        a[low] = a[mid];
-        a[mid] = t;
-    }
-    if (a[low] > a[high]) {
-        t = a[low];
-        a[low] = a[high];
-        a[high] = t;
-    }
-    if (a[mid] > a[high]) {
-        t = a[mid];
-        a[mid] = a[high];
-        a[high] = t;
-    }
-
-    t = a[mid];
-    a[mid] = a[high];
-    a[high] = t;
-
-    return a[high];
+void swap(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
 }
 
-void sortInternal(int a[], int low, int high) {
+int getPivot(int n) {
+    int median_index = n / 2;
+    return median_index;
+}
 
-    if (low >= high) return;
+void sort(int a[], int start, int len) {
 
-    int pivot = getPivot(a, low, high);
+    if (len <= 1) return;
 
-    int i = low;
-    int j = high - 1;
+    int pivot = start + getPivot(len);
+    int pivot_val = a[pivot];
 
-    while (i <= j) {
-        while (i <= j && a[i] < pivot) i++;
-        while (i <= j && a[j] > pivot) j--;
-        if (i <= j) {
-            int t = a[i];
-            a[i] = a[j];
-            a[j] = t;
+    int i = start;
+    int j = start + len - 1;
+
+    while (i < j) {
+        while (a[i] < a[pivot]) {
+            i++;
+        }
+        while (a[j] > a[pivot]) {
+            j--;
+        }
+        if (i < j) {
+            swap(&a[i], &a[j]);
             i++;
             j--;
         }
     }
 
-    int t = a[i];
-    a[i] = a[high];
-    a[high] = t;
-
-    #pragma omp task default(none) firstprivate(a, low, i)
-    {
-        printf("[OMP-TASK 001]: Thread ID {%d} is executed.\n", omp_get_thread_num());
-        sortInternal(a, low, i - 1);
+    for (int t = start; t < start + len; t++) {
+        if (a[t] == pivot_val) {
+            pivot = t;
+            break;
+        }
     }
 
-    #pragma omp task default(none) firstprivate(a, high, i)
+    int left_len = pivot - start;
+    #pragma omp task default(none) shared(a) firstprivate(start, left_len)
     {
-        printf("[OMP-TASK 001]: Thread ID {%d} is executed.\n", omp_get_thread_num());
-        sortInternal(a, i + 1, high);
+        printf("[TASK - 1][LEFT]: Thread ID: {%d} executed. \n", omp_get_thread_num());
+        sort(a, start, left_len);
     }
+
+    int right_len = (start + len) - (pivot + 1);
+    #pragma omp task default(none) shared(a, pivot) firstprivate(start, right_len)
+    {
+        printf("[TASK - 2][RIGHT]: Thread ID: {%d} executed. \n", omp_get_thread_num());
+        sort(a, pivot + 1, right_len);
+    }
+
+    #pragma omp taskwait
 
 }
 
@@ -108,15 +102,14 @@ void execute() {
 
     int n = sizeof(ar) / sizeof(ar[0]);
 
-    #pragma omp parallel num_threads(TH_SZ) default(none) shared(ar, n)
+    #pragma omp parallel default(none) shared(ar, n) num_threads(TH_SZ)
     {
-        #pragma omp single nowait
+        #pragma omp single
         {
-            printf("[OMP-SINGLE]: Thread ID {%d} is executed.\n", omp_get_thread_num());
-            sortInternal(ar, 0, n);
+            printf("[TASK - MAIN]: Thread ID: {%d} executed. \n", omp_get_thread_num());
+            sort(ar, 0, n);
         }
     }
-
 
     for (int i = 0; i < n; i++) {
         printf(" %d ", ar[i]);
