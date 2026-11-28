@@ -41,7 +41,7 @@ void execute() {
     int res[TH_SZ];
     int sum = 0;
 
-#pragma omp parallel default(none) private(th) shared(res, sum) num_threads(TH_SZ)
+    #pragma omp parallel default(none) private(th) shared(res, sum) num_threads(TH_SZ)
     {
         th = omp_get_thread_num();
         res[th] = th;
