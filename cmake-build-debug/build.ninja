@@ -97,12 +97,6 @@ build CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_array.c.o: C_COMP
   OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
   OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/clause
 
-build CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/parallel/parallel.c || cmake_object_order_depends_target_ParallelComputingTutorial
-  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel.c.o.d
-  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
-  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
-  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/parallel
-
 build CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_sequential.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/parallel/parallel_sequential.c || cmake_object_order_depends_target_ParallelComputingTutorial
   DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_sequential.c.o.d
   FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
@@ -121,6 +115,204 @@ build CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_for.c.o: C_CO
   OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
   OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/parallel
 
+build CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_static.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/schedule/schedule_static.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_static.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/schedule
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_dynamic.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/schedule/schedule_dynamic.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_dynamic.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/schedule
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_guided.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/schedule/schedule_guided.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_guided.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/schedule
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_fibs.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/schedule/schedule_fibs.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_fibs.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/schedule
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_designed.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/schedule/schedule_designed.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_designed.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/schedule
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/nowait/nowait.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/nowait/nowait.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/nowait/nowait.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/nowait
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/section/section.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/section/section.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/section/section.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/section
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/merge/merge.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/merge/merge.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/merge/merge.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/merge
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/nested/nested.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/nested/nested.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/nested/nested.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/nested
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/single/single.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/single/single.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/single/single.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/single
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/master/master.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/master/master.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/master/master.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/master
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/critical/critical.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/critical/critical.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/critical/critical.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/critical
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/critical/producer_consumer.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/critical/producer_consumer.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/critical/producer_consumer.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/critical
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/ordered/ordered.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/ordered/ordered.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/ordered/ordered.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/ordered
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/practice/practice.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/practice/practice.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/practice/practice.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/practice
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/sort/bubble.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/sort/bubble.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/sort/bubble.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/sort
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/sort/quick.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/sort/quick.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/sort/quick.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/sort
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/sort/quick_queue.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/sort/quick_queue.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/sort/quick_queue.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/sort
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/sort/tr.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/sort/tr.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/sort/tr.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/sort
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/sort/bitonic.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/sort/bitonic.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/sort/bitonic.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/sort
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_01.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/practice/mid_term_01.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_01.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/practice
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_02.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/practice/mid_term_02.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_02.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/practice
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_03.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/practice/mid_term_03.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_03.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/practice
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/composition/decomposition.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/composition/decomposition.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/composition/decomposition.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/composition
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/composition/recursive_qsort.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/composition/recursive_qsort.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/composition/recursive_qsort.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/composition
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/composition/queue_sort.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/composition/queue_sort.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/composition/queue_sort.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/composition
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/composition/consumer_producer_sort_parallel.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/composition/consumer_producer_sort_parallel.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/composition/consumer_producer_sort_parallel.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/composition
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/composition/consumer_producer_sort.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/composition/consumer_producer_sort.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/composition/consumer_producer_sort.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/composition
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/composition/tree_reduction.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/composition/tree_reduction.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/composition/tree_reduction.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/composition
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/sort/shell.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/sort/shell.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/sort/shell.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/sort
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/sort/shell_sync.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/sort/shell_sync.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/sort/shell_sync.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/sort
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/cuda/add_mp.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/cuda/add_mp.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/cuda/add_mp.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/cuda
+
+build CMakeFiles/ParallelComputingTutorial.dir/C/cuda/add_serial.c.o: C_COMPILER__ParallelComputingTutorial_unscanned_Debug /Users/tanchutat/Documents/PersonalProgramming/ParallelComputingTutorial/C/cuda/add_serial.c || cmake_object_order_depends_target_ParallelComputingTutorial
+  DEP_FILE = CMakeFiles/ParallelComputingTutorial.dir/C/cuda/add_serial.c.o.d
+  FLAGS = -g -std=gnu11 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6 -fdiagnostics-color=always -fopenmp
+  OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
+  OBJECT_FILE_DIR = CMakeFiles/ParallelComputingTutorial.dir/C/cuda
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target ParallelComputingTutorial
@@ -129,7 +321,7 @@ build CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_for.c.o: C_CO
 #############################################
 # Link the executable ParallelComputingTutorial
 
-build ParallelComputingTutorial: C_EXECUTABLE_LINKER__ParallelComputingTutorial_Debug CMakeFiles/ParallelComputingTutorial.dir/C/main.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_reduction.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_if.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_firstprivate.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_shared.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_private.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_random.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_array.c.o CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel.c.o CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_sequential.c.o CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_direct.c.o CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_for.c.o | /opt/homebrew/Cellar/gcc/16.2.0/lib/gcc/current/libgomp.dylib
+build ParallelComputingTutorial: C_EXECUTABLE_LINKER__ParallelComputingTutorial_Debug CMakeFiles/ParallelComputingTutorial.dir/C/main.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_reduction.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_if.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_firstprivate.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_shared.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_private.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_random.c.o CMakeFiles/ParallelComputingTutorial.dir/C/clause/clause_array.c.o CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_sequential.c.o CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_direct.c.o CMakeFiles/ParallelComputingTutorial.dir/C/parallel/parallel_for.c.o CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_static.c.o CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_dynamic.c.o CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_guided.c.o CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_fibs.c.o CMakeFiles/ParallelComputingTutorial.dir/C/schedule/schedule_designed.c.o CMakeFiles/ParallelComputingTutorial.dir/C/nowait/nowait.c.o CMakeFiles/ParallelComputingTutorial.dir/C/section/section.c.o CMakeFiles/ParallelComputingTutorial.dir/C/merge/merge.c.o CMakeFiles/ParallelComputingTutorial.dir/C/nested/nested.c.o CMakeFiles/ParallelComputingTutorial.dir/C/single/single.c.o CMakeFiles/ParallelComputingTutorial.dir/C/master/master.c.o CMakeFiles/ParallelComputingTutorial.dir/C/critical/critical.c.o CMakeFiles/ParallelComputingTutorial.dir/C/critical/producer_consumer.c.o CMakeFiles/ParallelComputingTutorial.dir/C/ordered/ordered.c.o CMakeFiles/ParallelComputingTutorial.dir/C/practice/practice.c.o CMakeFiles/ParallelComputingTutorial.dir/C/sort/bubble.c.o CMakeFiles/ParallelComputingTutorial.dir/C/sort/quick.c.o CMakeFiles/ParallelComputingTutorial.dir/C/sort/quick_queue.c.o CMakeFiles/ParallelComputingTutorial.dir/C/sort/tr.c.o CMakeFiles/ParallelComputingTutorial.dir/C/sort/bitonic.c.o CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_01.c.o CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_02.c.o CMakeFiles/ParallelComputingTutorial.dir/C/practice/mid_term_03.c.o CMakeFiles/ParallelComputingTutorial.dir/C/composition/decomposition.c.o CMakeFiles/ParallelComputingTutorial.dir/C/composition/recursive_qsort.c.o CMakeFiles/ParallelComputingTutorial.dir/C/composition/queue_sort.c.o CMakeFiles/ParallelComputingTutorial.dir/C/composition/consumer_producer_sort_parallel.c.o CMakeFiles/ParallelComputingTutorial.dir/C/composition/consumer_producer_sort.c.o CMakeFiles/ParallelComputingTutorial.dir/C/composition/tree_reduction.c.o CMakeFiles/ParallelComputingTutorial.dir/C/sort/shell.c.o CMakeFiles/ParallelComputingTutorial.dir/C/sort/shell_sync.c.o CMakeFiles/ParallelComputingTutorial.dir/C/cuda/add_mp.c.o CMakeFiles/ParallelComputingTutorial.dir/C/cuda/add_serial.c.o | /opt/homebrew/Cellar/gcc/16.2.0/lib/gcc/current/libgomp.dylib
   FLAGS = -g -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -mmacosx-version-min=14.6
   LINK_LIBRARIES = /opt/homebrew/Cellar/gcc/16.2.0/lib/gcc/current/libgomp.dylib
   OBJECT_DIR = CMakeFiles/ParallelComputingTutorial.dir
