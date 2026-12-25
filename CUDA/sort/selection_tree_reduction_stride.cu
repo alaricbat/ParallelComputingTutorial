@@ -90,7 +90,7 @@ double toggle_time(int slot_idx, const char *label) {
 // ==============================
 // Device Kernel
 // ==============================
-__global__ void sort(int *a) {
+__global__ void sort(int *a, int *ind) {
 
     int tid = threadIdx.x;
     int stride = blockDim.x;
@@ -101,12 +101,12 @@ __global__ void sort(int *a) {
         if (tid < n) {
             int max_idx = tid;
             for (int i = tid + stride; i < n; i += stride) {
-                if (a[max_idx] < a[i]) {
+                if (a[ind[max_idx]] < a[ind[i]]) {
                     max_idx = i;
                 }
             }
             if (tid != max_idx) {
-                SWAP(int, a[tid], a[max_idx]);
+                SWAP(int, ind[tid], ind[max_idx]);
             }
         }
         __syncthreads();
@@ -118,15 +118,15 @@ __global__ void sort(int *a) {
 
         while(m >= 1) {
             if (tid < m &&  (tid + m) < n_active) {
-                if (a[tid] < a[tid + m]) {
-                    SWAP(int, a[tid], a[tid + m]);
+                if (a[ind[tid]] < a[ind[tid + m]]) {
+                    SWAP(int, ind[tid], ind[tid + m]);
                 }
             }
             __syncthreads();
             m /= 2;
         }
         if (tid == 0) {
-            SWAP(int, a[0], a[n - 1]);
+            SWAP(int, ind[0], ind[n - 1]);
         }
         __syncthreads();
         n--;
@@ -139,9 +139,14 @@ __global__ void sort(int *a) {
 void execute() {
 
     int a[MAX_NUM];
+    int ind[MAX_NUM];
 
     for (int i = 0; i < MAX_NUM; ++i) {
         a[i] = rand() % 100;
+    }
+
+    for (int i = 0; i < MAX_NUM; ++i) {
+        ind[i] = i;
     }
 
     for (int i = 0; i < MAX_NUM; ++i) {
@@ -151,11 +156,19 @@ void execute() {
     printf("==================\n");
 
     int *dev_a = nullptr;
+    int *dev_ind = nullptr;
 
     // 1. Allocate GPU memory
     CUDA_CHECK(
             cudaMalloc(
                     &dev_a,
+                    sizeof(int) * MAX_NUM
+            )
+    );
+
+    CUDA_CHECK(
+            cudaMalloc(
+                    &dev_ind,
                     sizeof(int) * MAX_NUM
             )
     );
@@ -169,10 +182,17 @@ void execute() {
             )
     );
 
+    CUDA_CHECK(
+            cudaMemcpy(
+                    dev_ind,
+                    ind,
+                    sizeof(int) * MAX_NUM,
+                    cudaMemcpyHostToDevice
+            )
+    );
 
     // 2. Launch CUDA Kernel
-    sort<<<1, NUM_THREADS>>>(dev_a);
-
+    sort<<<1, NUM_THREADS>>>(dev_a, dev_ind);
 
     // 3. Check Kernel launch
     CUDA_CHECK(cudaGetLastError());
@@ -190,14 +210,28 @@ void execute() {
             )
     );
 
+    CUDA_CHECK(
+            cudaMemcpy(
+                    ind,
+                    dev_ind,
+                    sizeof(int) * MAX_NUM,
+                    cudaMemcpyDeviceToHost
+            )
+    );
+
     for (int i = 0; i < MAX_NUM; ++i) {
-        printf(" %d ", a[i]);
+        printf(" %d ", a[ind[i]]);
     }
 
     // 7. Free GPU memory
     CUDA_CHECK(
             cudaFree(dev_a)
     );
+
+    CUDA_CHECK(
+            cudaFree(dev_ind)
+    );
+
 }
 
 // ==============================
