@@ -52,7 +52,8 @@ add_executable(ParallelComputingTutorial
         C/cuda/add_mp.c
         C/cuda/add_serial.c
         C/sort/selection.c
-        C/sort/insert.c)
+        C/sort/insert.c
+        C/sort/parallel_shell_tr.c)
 
 target_link_libraries(ParallelComputingTutorial
         PRIVATE OpenMP::OpenMP_C
